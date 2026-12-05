@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API = "https://devpoler-auth.vercel.app";
+  const API = "";
   const $ = (selector) => document.querySelector(selector);
 
   const registerForm = $("#register-form");
