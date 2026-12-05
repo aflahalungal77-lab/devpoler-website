@@ -144,6 +144,8 @@
     try {
       await apiRequest("/api/register", "POST", { name, username, email, password });
       pendingEmail = email;
+      $("#password").value = "";
+      $("#confirm-password").value = "";
       showVerify(email);
       showMessage("Account created. Check your inbox for the six-digit verification code.", "success");
     } catch (error) {
