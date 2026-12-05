@@ -523,3 +523,12 @@ h2,#success-panel h3{color:#111a14}
 @media(prefers-reduced-motion:no-preference){
  .github-link,.primary-button,.copy-button,.form-panel input{transition:all .18s ease}
 }
+
+
+/* Six individual OTP mini-cards */
+.otp-entry{position:relative;width:100%;margin:8px 0 20px}
+.otp-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.otp-slots span{height:66px;display:grid;place-items:center;border:1px solid #d2dfd6;border-radius:11px;background:linear-gradient(145deg,#fbfdfb,#e6ede7);box-shadow:5px 5px 10px #dce4dd,-4px -4px 9px #fff,inset 1px 1px 0 #fff;color:#101713;font:24px 'DM Mono',monospace;transition:border-color .16s,box-shadow .16s}
+.otp-entry:focus-within .otp-slots span{border-color:#9bcfb2;box-shadow:4px 4px 8px #dce4dd,-3px -3px 7px #fff,inset 1px 1px 0 #fff,0 0 0 1px #10b98112}
+.otp-entry .otp-input{position:absolute;inset:0;width:100%;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:11px!important;opacity:0;cursor:text}
+@media(max-width:430px){.otp-slots{gap:6px}.otp-slots span{height:58px;font-size:21px}}
