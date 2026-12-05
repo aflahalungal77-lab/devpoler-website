@@ -238,7 +238,20 @@
     event.target.value = event.target.value.replace(/\s/g, "");
   });
 
-  $("#otp").addEventListener("input", (event) => {
+  const otpInput = $("#otp");
+  const otpSlots = document.querySelectorAll(".otp-slots span");
+
+  function renderOtpSlots() {
+    const digits = otpInput.value;
+    otpSlots.forEach((slot, index) => {
+      slot.textContent = digits[index] || "";
+    });
+  }
+
+  otpInput.addEventListener("input", (event) => {
     event.target.value = event.target.value.replace(/\D/g, "").slice(0, 6);
+    renderOtpSlots();
   });
+
+  otpInput.addEventListener("focus", renderOtpSlots);
 })();
