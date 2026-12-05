@@ -227,3 +227,197 @@ h2,#success-panel h3{color:#f7faf8}
   .auth-card{border-radius:17px}
   .otp-input{min-height:58px!important;letter-spacing:10px!important}
 }
+
+
+/* DEVPOLER POLAR CLAY — tactile surfaces, black + polar white + emerald */
+:root{
+  --clay-base:#101713;
+  --clay-raised:#141e18;
+  --clay-deep:#090e0b;
+  --clay-white:#f2f7f3;
+  --clay-muted:#a0ada4;
+  --clay-green:#10b981;
+  --clay-green-light:#54e5aa;
+}
+body{
+  background:
+    radial-gradient(ellipse at 16% 8%,rgba(16,185,129,.075),transparent 32%),
+    radial-gradient(ellipse at 90% 85%,rgba(16,185,129,.045),transparent 30%),
+    #050706;
+  color:var(--clay-white)
+}
+.ambient{opacity:.08}
+.topbar{border-bottom-color:rgba(235,247,239,.09)}
+.github-link,.feature-icon{
+  border:1px solid #25342a;
+  background:linear-gradient(145deg,#17221b,#0e1511);
+  box-shadow:5px 5px 12px #020403,-4px -4px 11px #ffffff08,inset 1px 1px 0 #ffffff08;
+}
+.github-link:hover{border-color:#287c57;background:#14251b}
+h1{color:#f5f8f6}
+h1 span{color:var(--clay-green-light)}
+.intro-copy,.feature{color:#b9c5bd}
+.character-stage{
+  border:1px solid #26352b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#111a14,#080d0a);
+  box-shadow:9px 9px 24px #020403,-7px -7px 20px #ffffff07,inset 1px 1px 0 #ffffff08;
+}
+.character-stage:before{background:linear-gradient(135deg,#ffffff07,transparent 40%,#0002)}
+.character-glow{opacity:.45}
+.terminal-card{
+  border:1px solid #253329;
+  border-radius:16px;
+  background:linear-gradient(145deg,#121a15,#090e0b);
+  box-shadow:9px 9px 22px #020403,-7px -7px 19px #ffffff07,inset 1px 1px 0 #ffffff08;
+}
+.terminal-top{
+  background:linear-gradient(145deg,#18231b,#101711);
+  border-bottom:1px solid #26352b;
+}
+.terminal-body{color:#eef5f0}
+.terminal-foot{border-top-color:#26352b}
+.auth-card{
+  color:var(--clay-white);
+  border:1px solid #26372c;
+  border-radius:22px;
+  padding:36px 35px 25px;
+  background:linear-gradient(145deg,#151f18,#0d140f);
+  box-shadow:
+    13px 13px 28px #020403,
+    -9px -9px 24px rgba(255,255,255,.045),
+    inset 1px 1px 0 rgba(255,255,255,.07),
+    inset -1px -1px 0 rgba(0,0,0,.35);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.auth-card:before{display:none}
+h2,#success-panel h3{color:#f4f8f5}
+.card-heading p,.verify-copy,.success-copy{color:#a6b3aa}
+.step-label{color:#61e4ab}
+.step-label span{color:#87968c}
+.progress-track{
+  height:5px;
+  border:1px solid #26352b;
+  background:#080e0a;
+  box-shadow:inset 2px 2px 5px #020403,inset -1px -1px 3px #ffffff08;
+}
+.progress-track span{
+  background:linear-gradient(90deg,#078653,#43d99b);
+  box-shadow:0 0 10px #10b98155;
+}
+.form-panel label{color:#dce6df}
+.form-panel input{
+  height:47px;
+  color:#f4f8f5;
+  background:linear-gradient(145deg,#0a100c,#121b15);
+  border:1px solid #26372c;
+  border-radius:11px;
+  box-shadow:
+    inset 4px 4px 9px #050806,
+    inset -3px -3px 8px rgba(255,255,255,.035),
+    1px 1px 0 rgba(255,255,255,.025);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.form-panel input::placeholder{color:#77867c}
+.form-panel input:focus{
+  background:linear-gradient(145deg,#0a120d,#111c15);
+  border-color:#238c5d;
+  box-shadow:
+    inset 3px 3px 7px #040705,
+    inset -2px -2px 6px #ffffff08,
+    0 0 0 2px rgba(16,185,129,.13);
+}
+.input-prefix>span{color:#60e5aa}
+.field-hint,.form-note{color:#91a096}
+.primary-button{
+  height:49px;
+  border:1px solid #27a873;
+  border-radius:12px;
+  color:#f7fffa;
+  background:linear-gradient(145deg,#16bd80,#08794f);
+  box-shadow:
+    6px 6px 13px #030604,
+    -4px -4px 11px rgba(255,255,255,.045),
+    inset 1px 1px 0 rgba(255,255,255,.2),
+    inset -1px -1px 0 rgba(0,0,0,.15);
+  transition:transform .18s,box-shadow .18s,filter .18s;
+}
+.primary-button:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(145deg,#20ca8c,#0b8b5b);
+  box-shadow:7px 8px 16px #020403,-4px -4px 11px #ffffff08,inset 1px 1px 0 #ffffff2a;
+}
+.primary-button:active{
+  transform:translateY(1px);
+  box-shadow:inset 4px 4px 8px #075638,inset -2px -2px 5px #ffffff18;
+}
+.primary-button span{color:#eafff3}
+.card-footer{border-top:1px solid #26352b;color:#9eaca2}
+.card-footer button,.text-button b,.docs-link{color:#62e5ad}
+.card-footer button,.text-button,.back-button{color:#b4c0b7}
+.secure-note{color:#819087}
+.form-message{color:#ff9a9a}
+.form-message.success-message{color:#67e5ae}
+.mail-icon,.success-mark{
+  border:1px solid #28553d;
+  border-radius:14px;
+  color:#68e8b1;
+  background:linear-gradient(145deg,#17281d,#0b140e);
+  box-shadow:5px 5px 12px #030604,-4px -4px 10px #ffffff07,inset 1px 1px 0 #ffffff0b;
+}
+.verify-email{color:#f1f7f3}
+.otp-input{
+  height:70px!important;
+  min-height:70px!important;
+  margin:10px 0 21px!important;
+  padding-left:22px!important;
+  border:1px solid #2b4936!important;
+  border-radius:15px!important;
+  color:#f4fff8!important;
+  background:linear-gradient(145deg,#080e0a,#131d16)!important;
+  box-shadow:
+    inset 5px 5px 11px #030604,
+    inset -4px -4px 9px rgba(255,255,255,.045),
+    1px 1px 0 rgba(255,255,255,.025)!important;
+  font:25px "DM Mono",monospace!important;
+  letter-spacing:14px!important;
+  text-shadow:0 0 12px rgba(67,224,164,.14);
+}
+.otp-input:focus{
+  border-color:#31ad76!important;
+  box-shadow:
+    inset 4px 4px 9px #030604,
+    inset -3px -3px 7px #ffffff08,
+    0 0 0 2px rgba(16,185,129,.15)!important;
+}
+.text-button,.back-button{margin-top:17px}
+.install-block{
+  border:1px solid #26372c;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0c130e,#141e17);
+  box-shadow:4px 4px 9px #030604,-3px -3px 8px #ffffff05,inset 1px 1px 0 #ffffff06;
+}
+.install-heading{color:#62e5ad}
+.install-heading span+span,.next-step{color:#a0ada4}
+.command-row code,.next-step code{color:#f0f7f2}
+.copy-button{
+  border:1px solid #2a6747;
+  border-radius:8px;
+  color:#70e8b4;
+  background:linear-gradient(145deg,#17271c,#0b140e);
+  box-shadow:3px 3px 7px #030604,-2px -2px 6px #ffffff06,inset 1px 1px 0 #ffffff08;
+}
+.copy-button:hover{background:linear-gradient(145deg,#1a3021,#102017)}
+.copy-button:active{box-shadow:inset 3px 3px 6px #030604}
+.footer{border-top-color:#202b23;color:#849188}
+.footer a{color:#75e7b5}
+@media(max-width:760px){
+  .auth-card{padding:31px 27px 23px}
+}
+@media(max-width:430px){
+  .auth-card{padding:27px 21px 21px;border-radius:19px}
+  .form-panel input{height:45px}
+  .otp-input{height:62px!important;min-height:62px!important;letter-spacing:11px!important}
+}
