@@ -421,3 +421,105 @@ h2,#success-panel h3{color:#f4f8f5}
   .form-panel input{height:45px}
   .otp-input{height:62px!important;min-height:62px!important;letter-spacing:11px!important}
 }
+
+
+/* Polar-white canvas with black + emerald claymorphism */
+:root{color-scheme:light;--polar-bg:#f3f7f4;--polar-surface:#edf2ee;--polar-ink:#101713;--polar-muted:#647168}
+body{
+  color:var(--polar-ink);
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(16,185,129,.055),transparent 31%),
+    radial-gradient(ellipse at 92% 82%,rgba(16,185,129,.04),transparent 28%),
+    #f3f7f4;
+}
+.ambient{display:none}
+.topbar{border-bottom:1px solid #dce5de}
+.brand-name{color:#111a14}
+.version{color:#68776d}
+.github-link{color:#152019;border-color:#d4dfd7;background:linear-gradient(145deg,#fff,#e9efea);box-shadow:5px 5px 12px #dce4dd,-4px -4px 10px #ffffff}
+.github-link:hover{border-color:#1b9b68;background:#f4fbf6}
+.eyebrow{color:#64746a}
+h1{color:#101713}
+h1 span{color:#078c59}
+.intro-copy{color:#59675e}
+.feature{color:#36443b}
+.feature-icon{color:#078c59;border-color:#d5e2d8;background:linear-gradient(145deg,#fff,#e8efe9);box-shadow:4px 4px 8px #dce4dd,-3px -3px 8px #ffffff}
+.character-stage{
+  border:1px solid #dce5de;
+  background:linear-gradient(145deg,#f9fcfa,#e9f0eb);
+  box-shadow:8px 8px 19px #dce4dd,-7px -7px 18px #ffffff,inset 1px 1px 0 #ffffff;
+}
+.character-caption{color:#596a60}
+.character-side-note{color:#64776b}
+.terminal-card{
+  border:1px solid #202b23;
+  background:linear-gradient(145deg,#18211b,#080d0a);
+  box-shadow:8px 8px 18px #dce4dd,-6px -6px 16px #ffffff;
+}
+.terminal-top{background:#202a23}
+.terminal-foot{border-top-color:#2b382f}
+.auth-card{
+  color:#172019;
+  border:1px solid #dce5de;
+  background:linear-gradient(145deg,#f9fcfa,#eaf0eb);
+  box-shadow:10px 10px 24px #dce4dd,-9px -9px 22px #ffffff,inset 1px 1px 0 #ffffff;
+}
+h2,#success-panel h3{color:#111a14}
+.card-heading p,.verify-copy,.success-copy{color:#65736a}
+.step-label{color:#078c59}
+.step-label span{color:#78867d}
+.progress-track{background:#d9e3dc;border-color:#d3ded6;box-shadow:inset 2px 2px 4px #d2ddd5,inset -1px -1px 3px #ffffff}
+.form-panel label{color:#29372e}
+.form-panel input{
+  color:#172019;
+  background:linear-gradient(145deg,#e8eee9,#fbfdfb);
+  border:1px solid #d8e2da;
+  box-shadow:inset 4px 4px 8px #dce4dd,inset -3px -3px 7px #ffffff;
+}
+.form-panel input::placeholder{color:#87958b}
+.form-panel input:focus{
+  color:#101713;
+  background:#f5faf6;
+  border-color:#269b68;
+  box-shadow:inset 2px 2px 5px #dce4dd,inset -2px -2px 5px #ffffff,0 0 0 2px #10b98120;
+}
+.input-prefix>span{color:#078c59}
+.field-hint,.form-note{color:#758279}
+.card-footer{border-top-color:#d5dfd8;color:#6c7a71}
+.card-footer button,.text-button b,.docs-link{color:#078c59}
+.card-footer button,.text-button,.back-button{color:#536258}
+.secure-note{color:#77857b}
+.form-message{color:#bd4050}
+.form-message.success-message{color:#078c59}
+.mail-icon,.success-mark{
+  color:#078c59;
+  border:1px solid #c8dfd0;
+  background:linear-gradient(145deg,#fafffb,#e4eee7);
+  box-shadow:5px 5px 11px #dce4dd,-4px -4px 10px #ffffff;
+}
+.verify-email{color:#172019}
+.otp-input{
+  color:#101713!important;
+  background:linear-gradient(145deg,#e5ece6,#fbfdfb)!important;
+  border:1px solid #d2dfd6!important;
+  box-shadow:inset 5px 5px 10px #d8e1da,inset -4px -4px 9px #ffffff,1px 1px 0 #ffffff!important;
+  text-shadow:none;
+}
+.otp-input:focus{
+  border-color:#159764!important;
+  box-shadow:inset 3px 3px 7px #d8e1da,inset -3px -3px 7px #ffffff,0 0 0 2px #10b98124!important;
+}
+.install-block{
+  border-color:#d8e2da;
+  background:linear-gradient(145deg,#f8fbf9,#e9f0eb);
+  box-shadow:4px 4px 9px #dce4dd,-3px -3px 8px #ffffff;
+}
+.install-heading{color:#078c59}
+.install-heading span+span,.next-step{color:#68766d}
+.command-row code,.next-step code{color:#18231b}
+.copy-button{color:#08794f;border-color:#c5ddce;background:linear-gradient(145deg,#f9fcfa,#e5eee7);box-shadow:3px 3px 7px #dce4dd,-2px -2px 6px #ffffff}
+.footer{border-top-color:#dce5de;color:#69776e}
+.footer a{color:#078c59}
+@media(prefers-reduced-motion:no-preference){
+ .github-link,.primary-button,.copy-button,.form-panel input{transition:all .18s ease}
+}
