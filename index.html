@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110e">
+  <meta name="description" content="Create your DevPoler account, verify your email, and start discovering developers from your terminal.">
+  <meta property="og:title" content="DevPoler — Developer Discovery Terminal">
+  <meta property="og:description" content="Your developer identity, one terminal away.">
+  <title>DevPoler — Developer Discovery Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DevPoler home">
+      <span class="brand-mark">D<span>◆</span></span>
+      <span class="brand-name">DEVPOLER</span>
+    </a>
+    <div class="topbar-right">
+      <span class="version">DEVELOPER DISCOVERY TERMINAL</span>
+      <a class="github-link" href="https://github.com/aflahalungal77-lab/devpoler" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="pulse"></span> BUILT FOR DEVELOPERS</div>
+      <h1>Your work deserves<br><span>to be discovered.</span></h1>
+      <p class="intro-copy">Create your DevPoler identity, verify your email, and get started from your terminal. Simple setup. Developer-first.</p>
+      <div class="feature-row">
+        <div class="feature"><span class="feature-icon">⌘</span><span>Terminal-native</span></div>
+        <div class="feature"><span class="feature-icon">◈</span><span>Developer profiles</span></div>
+        <div class="feature"><span class="feature-icon">↗</span><span>Discover talent</span></div>
+      </div>
+      <div class="terminal-card" aria-label="DevPoler terminal preview">
+        <div class="terminal-top">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>devpoler — terminal</span>
+          <span class="terminal-live"><b></b> ONLINE</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-logo">DEVPOLER<span>◆</span></div>
+          <div class="terminal-sub">Developer Discovery Terminal</div>
+          <div class="terminal-line"><span class="prompt">devpoler@terminal:~$</span> <span>devpoler</span></div>
+          <div class="terminal-output">Welcome, developer.</div>
+          <div class="terminal-line"><span class="prompt">devpoler@terminal:~$</span> <span>see your-next-collaborator</span></div>
+          <div class="terminal-output success-output">✓ Discovering developer profile...</div>
+          <div class="terminal-cursor"></div>
+        </div>
+        <div class="terminal-foot"><span>NODE.JS · PYTHON</span><span>MADE FOR THE BUILDERS</span></div>
+      </div>
+    </section>
+
+    <section class="auth-wrap" aria-label="Create your DevPoler account">
+      <div class="auth-card">
+        <div class="card-heading">
+          <div class="step-label" id="step-label">GET STARTED <span>01 / 03</span></div>
+          <h2 id="form-title">Create your account</h2>
+          <p id="form-subtitle">A few details and you’re in.</p>
+        </div>
+
+        <div class="progress-track"><span id="progress-fill"></span></div>
+
+        <form id="register-form" class="form-panel" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
+          <label for="username">Username</label>
+          <div class="input-prefix"><span>@</span><input id="username" name="username" type="text" autocomplete="username" placeholder="yourusername" maxlength="40" required></div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <div class="field-row">
+            <label for="password">Password</label><span class="field-hint">8–128 characters</span>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" minlength="8" maxlength="128" required>
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Enter it again" minlength="8" maxlength="128" required>
+          <p class="form-note">By creating an account, you agree to use DevPoler responsibly.</p>
+          <button class="primary-button" type="submit" id="register-button">Create account <span>→</span></button>
+        </form>
+
+        <form id="verify-form" class="form-panel hidden" novalidate>
+          <div class="mail-icon">✉</div>
+          <p class="verify-copy">We sent a six-digit verification code to</p>
+          <strong class="verify-email" id="verify-email"></strong>
+          <label for="otp">Verification code</label>
+          <input id="otp" name="otp" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6" required>
+          <button class="primary-button" type="submit" id="verify-button">Verify email <span>→</span></button>
+          <button class="text-button" type="button" id="resend-button">Didn't receive a code? <b>Resend</b></button>
+          <button class="back-button" type="button" id="back-register">← Change account details</button>
+        </form>
+
+        <section id="success-panel" class="form-panel hidden">
+          <div class="success-mark">✓</div>
+          <div class="success-kicker">EMAIL VERIFIED</div>
+          <h3>You're all set.</h3>
+          <p class="success-copy">Your DevPoler account is ready. Install the CLI and start exploring.</p>
+          <div class="install-block">
+            <div class="install-heading"><span>NODE.JS</span><span>01</span></div>
+            <div class="command-row"><code>npm install devpoler</code><button type="button" class="copy-button" data-copy="npm install devpoler" aria-label="Copy npm install command">Copy</button></div>
+          </div>
+          <div class="install-block">
+            <div class="install-heading"><span>PYTHON</span><span>02</span></div>
+            <div class="command-row"><code>pip install devpoler</code><button type="button" class="copy-button" data-copy="pip install devpoler" aria-label="Copy pip install command">Copy</button></div>
+          </div>
+          <p class="next-step">After installation, run <code>devpoler</code> in your terminal.</p>
+          <a class="docs-link" href="https://github.com/aflahalungal77-lab/devpoler" target="_blank" rel="noreferrer">Explore the DevPoler repository ↗</a>
+        </section>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        <div class="card-footer" id="card-footer"><span>Already registered?</span> <button type="button" id="show-verify">Verify your email</button></div>
+      </div>
+      <div class="secure-note"><span>◇</span> Your account details are sent securely over HTTPS.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© <span id="year"></span> DEVPOLER</span><span>BUILD. SHARE. GET DISCOVERED.</span><a href="https://github.com/aflahalungal77-lab/devpoler" target="_blank" rel="noreferrer">OPEN SOURCE ↗</a></footer>
+</body>
+</html>
