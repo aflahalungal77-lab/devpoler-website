@@ -97,7 +97,7 @@
           <p class="verify-copy">We sent a six-digit verification code to</p>
           <strong class="verify-email" id="verify-email"></strong>
           <label for="otp">Verification code</label>
-          <input id="otp" name="otp" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6" required>
+          <div class="otp-entry"><div class="otp-slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><input id="otp" name="otp" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Six-digit verification code" required></div>
           <button class="primary-button" type="submit" id="verify-button">Verify email <span>→</span></button>
           <button class="text-button" type="button" id="resend-button">Didn't receive a code? <b>Resend</b></button>
           <button class="back-button" type="button" id="back-register">← Change account details</button>
