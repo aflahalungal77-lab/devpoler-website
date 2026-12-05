@@ -145,3 +145,11 @@ h2{font-size:26px;letter-spacing:-1.1px}
 @media(max-width:1000px){.shell{gap:42px;grid-template-columns:minmax(0,1fr) minmax(350px,.9fr)}h1{font-size:56px}.character-stage{height:170px}}
 @media(max-width:760px){.shell{padding-top:42px;gap:35px}.character-stage{max-width:none;height:165px;margin-top:0}.auth-wrap{max-width:500px}.auth-card{padding:29px 27px 22px}}
 @media(max-width:430px){h1{font-size:44px;letter-spacing:-3px}.character-stage{height:150px}.character-placeholder{width:96px;height:96px;border-radius:24px}.auth-card{padding:25px 20px 20px}}
+
+/* Root-level brand artwork files */
+.brand-mark{padding:0;overflow:hidden;border:0;background:transparent;box-shadow:none}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.character-art{position:relative;z-index:1;display:block;width:auto;height:176px;max-width:78%;object-fit:contain;filter:drop-shadow(0 12px 25px #0008)}
+@media(max-width:1000px){.character-art{height:156px}}
+@media(max-width:760px){.character-art{height:150px;max-width:75%}}
+@media(max-width:430px){.character-art{height:138px}}
