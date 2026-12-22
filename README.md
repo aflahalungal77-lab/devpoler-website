@@ -7,8 +7,40 @@ Static account creation and email verification website for the DevPoler Develope
 - Account registration using the existing DevPoler authentication API
 - Six-digit email verification
 - Resend verification code
-- Post-verification install instructions for npm and pip
-- Responsive dark emerald interface
+- CLI installation guide for the Node.js package
+- Updated terminal user flow: install, launch, then register
+- Python package marked as coming soon while the package is updated
+- Responsive polar-white and emerald interface
+
+## Install DevPoler
+
+### Node.js CLI
+
+Install the CLI globally:
+
+\`\`\`bash
+npm install -g devpoler
+\`\`\`
+
+Launch it from your terminal:
+
+\`\`\`bash
+devpoler
+\`\`\`
+
+At the DevPoler prompt, type \`register\` and follow the registration steps.
+
+### Python package
+
+The Python version is not fully updated yet. A refreshed release is coming soon.
+
+The planned installation command is:
+
+\`\`\`bash
+pip install devpoler
+\`\`\`
+
+Do not treat the Python package as ready for use until the updated release is announced.
 
 ## Stack
 
