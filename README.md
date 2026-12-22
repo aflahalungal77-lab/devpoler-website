@@ -18,17 +18,17 @@ Static account creation and email verification website for the DevPoler Develope
 
 Install the CLI globally:
 
-\`\`\`bash
+```bash
 npm install -g devpoler
-\`\`\`
+```
 
 Launch it from your terminal:
 
-\`\`\`bash
+```bash
 devpoler
-\`\`\`
+```
 
-At the DevPoler prompt, type \`register\` and follow the registration steps.
+At the DevPoler prompt, type `register` and follow the registration steps.
 
 ### Python package
 
@@ -36,9 +36,9 @@ The Python version is not fully updated yet. A refreshed release is coming soon.
 
 The planned installation command is:
 
-\`\`\`bash
+```bash
 pip install devpoler
-\`\`\`
+```
 
 Do not treat the Python package as ready for use until the updated release is announced.
 
