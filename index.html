@@ -812,6 +812,115 @@
       transform: translateY(0);
     }
 
+    /* INSTALLATION */
+    .installation {
+      background: #F8FBF8;
+      border-block: 1px solid var(--line);
+    }
+    .install-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .install-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 7px 8px 0 #E3ECE5;
+    }
+    .install-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .install-kicker, .install-language {
+      font: 9px var(--mono);
+      letter-spacing: 1px;
+    }
+    .install-kicker { color: var(--green); }
+    .install-language {
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: #EAF3EC;
+      color: #53685A;
+    }
+    .install-card h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+    .install-card p {
+      min-height: 58px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .install-command {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 15px 16px;
+      border: 1px solid #DCE7DE;
+      border-radius: 11px;
+      background: #F5F9F6;
+      overflow-x: auto;
+    }
+    .command-prompt {
+      color: var(--green);
+      font: 13px var(--mono);
+    }
+    .install-command code {
+      color: #1B2B20;
+      font: 12px var(--mono);
+      white-space: nowrap;
+    }
+    .install-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      color: #53685A;
+      font: 9px var(--mono);
+    }
+    .install-status > span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .install-card-soon {
+      background: #FBFCFB;
+      border-style: dashed;
+      box-shadow: none;
+    }
+    .install-card-soon .install-kicker, .install-status-soon { color: #9A6A2E; }
+    .install-command-muted {
+      background: #F5F5F1;
+      border-color: #E7E5DC;
+    }
+    .install-command-muted .command-prompt { color: #A77A43; }
+    .install-command-muted code { color: #6F675B; }
+    .install-status-soon > span { background: #D49A4E; }
+    .install-next {
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .install-next code {
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #E5F1E8;
+      color: var(--green-dark);
+      font: 11px var(--mono);
+    }
+
     /* RESPONSIVE */
 
     @media(max-width: 950px) {
@@ -948,6 +1057,14 @@
         margin-bottom: 30px;
       }
 
+      .install-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .install-card {
+        padding: 24px;
+      }
+
       .steps-grid {
         grid-template-columns: 1fr;
       }
@@ -1078,7 +1195,8 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#how-it-works">How it works</a>
+        <a href="#installation">Install</a>
+        <a href="#how-it-works">User flow</a>
         <a href="#discovery">Discovery</a>
         <a href="#ecosystem">Ecosystem</a>
       </nav>
@@ -1169,6 +1287,54 @@
     </section>
 
 
+    <!-- INSTALLATION -->
+    <section class="section installation" id="installation">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-label">01 / GET DEVPOLER</div>
+          <h2>Your terminal. Your developer identity.</h2>
+          <p>Choose your package manager, install the CLI, then launch DevPoler from your terminal.</p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card install-card-ready reveal">
+            <div class="install-card-top">
+              <span class="install-kicker">RECOMMENDED · READY TO USE</span>
+              <span class="install-language">NODE.JS</span>
+            </div>
+            <h3>Start with npm.</h3>
+            <p>Install the DevPoler command-line tool globally so you can launch it from any terminal.</p>
+            <div class="install-command">
+              <span class="command-prompt">$</span>
+              <code>npm install -g devpoler</code>
+            </div>
+            <div class="install-command">
+              <span class="command-prompt">$</span>
+              <code>devpoler</code>
+            </div>
+            <span class="install-status"><span></span> Available now</span>
+          </article>
+
+          <article class="install-card install-card-soon reveal">
+            <div class="install-card-top">
+              <span class="install-kicker">COMING SOON</span>
+              <span class="install-language">PYTHON</span>
+            </div>
+            <h3>Python is on the way.</h3>
+            <p>The Python version is still being updated and is not fully ready yet. A refreshed release is coming soon.</p>
+            <div class="install-command install-command-muted">
+              <span class="command-prompt">$</span>
+              <code>pip install devpoler</code>
+            </div>
+            <span class="install-status install-status-soon"><span></span> Not fully updated yet</span>
+          </article>
+        </div>
+
+        <p class="install-next reveal">Installed the Node.js CLI? Open your terminal and type <code>devpoler</code>.</p>
+      </div>
+    </section>
+
+
     <!-- BRAND STRIP -->
     <div class="ticker">
       <div class="container ticker-inner">
@@ -1185,45 +1351,45 @@
       <div class="container">
 
         <div class="section-heading reveal">
-          <div class="section-label">01 / THE EXPERIENCE</div>
-          <h2>A new way to introduce yourself to the world.</h2>
+          <div class="section-label">02 / THE USER FLOW</div>
+          <h2>Three commands. A new developer identity.</h2>
           <p>
-            DevPoler gives developers a different way to present their
-            identity, projects and skills. Less ordinary. More memorable.
+            Install the Node.js CLI, launch DevPoler from your terminal,
+            and register your account right there.
           </p>
         </div>
 
         <div class="steps-grid">
 
           <article class="step-card reveal">
-            <div class="step-number">01 — CREATE</div>
-            <div class="step-icon">✳</div>
-            <h3>Build your identity.</h3>
+            <div class="step-number">01 — INSTALL</div>
+            <div class="step-icon">↓</div>
+            <h3>Install DevPoler.</h3>
             <p>
-              Create your DevPoler account and establish your own
-              developer identity.
+              Run <code>npm install -g devpoler</code> in your terminal
+              to install the Node.js command-line tool.
             </p>
             <div class="step-decoration">01</div>
           </article>
 
           <article class="step-card reveal">
-            <div class="step-number">02 — PERSONALISE</div>
-            <div class="step-icon">◇</div>
-            <h3>Make it yours.</h3>
+            <div class="step-number">02 — LAUNCH</div>
+            <div class="step-icon">⌘</div>
+            <h3>Run the command.</h3>
             <p>
-              Put your developer identity, skills and work at the
-              centre of your experience.
+              Once installation finishes, type <code>devpoler</code>
+              and press Enter to open the DevPoler terminal experience.
             </p>
             <div class="step-decoration">02</div>
           </article>
 
           <article class="step-card reveal">
-            <div class="step-number">03 — DISCOVER</div>
-            <div class="step-icon">↗</div>
-            <h3>Get discovered.</h3>
+            <div class="step-number">03 — REGISTER</div>
+            <div class="step-icon">✳</div>
+            <h3>Type register.</h3>
             <p>
-              Let people discover your developer identity through
-              a different kind of portfolio.
+              At the DevPoler prompt, type <code>register</code> and
+              follow the steps to create your developer account.
             </p>
             <div class="step-decoration">03</div>
           </article>
