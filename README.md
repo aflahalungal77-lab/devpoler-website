@@ -16,7 +16,7 @@ Static account creation and email verification website for the DevPoler Develope
 
 ### Node.js CLI
 
-Install the CLI globally:
+Install the CLI globally. Source repository: https://github.com/aflahalungal77-lab/devpoler
 
 ```bash
 npm install -g devpoler
@@ -34,7 +34,7 @@ At the DevPoler prompt, type `register` and follow the registration steps.
 
 The Python version is not fully updated yet. A refreshed release is coming soon.
 
-The planned installation command is:
+The package page is [DevPoler on PyPI](https://pypi.org/project/devpoler/#description). The planned installation command is:
 
 ```bash
 pip install devpoler
