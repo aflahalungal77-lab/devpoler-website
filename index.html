@@ -1,0 +1,1450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DevPoler — A New Identity for Developers</title>
+  <meta name="description" content="Developers have conquered the terminal. Create your DevPoler identity and let the world discover your work.">
+  <meta name="theme-color" content="#F3F7F4">
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F3F7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #EAF1EB;
+      --ink: #101713;
+      --muted: #68766D;
+      --green: #078C59;
+      --green-dark: #076B45;
+      --mint: #DDF3E5;
+      --line: #DCE5DE;
+      --orange: #F2A65A;
+      --radius: 24px;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 78px;
+      background: rgba(243, 247, 244, .88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220,229,222,.8);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2.6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      color: #536258;
+      font-size: 12px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .login-link {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform .2s, background .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      background: var(--green);
+      color: white;
+      box-shadow: 5px 6px 0 #C7DDCE;
+    }
+
+    .button-primary:hover {
+      background: var(--green-dark);
+      box-shadow: 3px 4px 0 #C7DDCE;
+    }
+
+    .button-outline {
+      border-color: #CAD8CE;
+      background: rgba(255,255,255,.55);
+      color: var(--ink);
+    }
+
+    .button-outline:hover {
+      background: white;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 91px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid #CFE1D3;
+      border-radius: 50px;
+      background: #E9F4EC;
+      color: var(--green-dark);
+      font: 9px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      max-width: 700px;
+      margin: 28px 0 20px;
+      font-size: clamp(48px, 6.2vw, 79px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -5px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--green);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-description {
+      max-width: 475px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      color: #78867D;
+      font: 9px var(--mono);
+    }
+
+    .hero-note span {
+      color: var(--green);
+    }
+
+    /* MASCOT STAGE */
+
+    .hero-visual {
+      min-height: 475px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-backdrop {
+      position: absolute;
+      width: 88%;
+      height: 84%;
+      border-radius: 47% 53% 59% 41% / 43% 44% 56% 57%;
+      background: #E3F0E5;
+      transform: rotate(-7deg);
+    }
+
+    .visual-ring {
+      position: absolute;
+      width: 92%;
+      height: 92%;
+      border: 1px dashed #B7D2BD;
+      border-radius: 50%;
+      transform: rotate(-12deg);
+    }
+
+    .mascot {
+      position: relative;
+      z-index: 2;
+      width: min(90%, 440px);
+      height: 420px;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 20px rgba(35,78,49,.10));
+      animation: mascotFloat 5s ease-in-out infinite;
+    }
+
+    .floating-note {
+      position: absolute;
+      z-index: 3;
+      padding: 13px 16px;
+      border: 1px solid #E2E9E3;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 7px 8px 0 rgba(205,220,209,.65);
+    }
+
+    .note-one {
+      top: 48px;
+      right: -5px;
+      transform: rotate(4deg);
+    }
+
+    .note-two {
+      bottom: 46px;
+      left: 0;
+      transform: rotate(-4deg);
+    }
+
+    .floating-note small {
+      display: block;
+      margin-bottom: 5px;
+      color: #839087;
+      font: 8px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .floating-note strong {
+      font-size: 12px;
+    }
+
+    .floating-note .green {
+      color: var(--green);
+    }
+
+    .hero-sticker {
+      position: absolute;
+      top: 3%;
+      left: 3%;
+      z-index: 3;
+      display: grid;
+      width: 67px;
+      height: 67px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #3B2A19;
+      font-size: 10px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.3;
+      transform: rotate(-12deg);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    /* INTRO STRIP */
+
+    .ticker {
+      overflow: hidden;
+      padding: 17px 0;
+      background: #E6F0E8;
+      border-block: 1px solid #D5E3D8;
+    }
+
+    .ticker-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 34px;
+      color: #45624F;
+      font: 10px var(--mono);
+      letter-spacing: 1.2px;
+      text-align: center;
+    }
+
+    .ticker-inner span {
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    /* SECTION COMMON */
+
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-heading {
+      max-width: 670px;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      margin-bottom: 15px;
+      color: var(--green);
+      font: 10px var(--mono);
+      letter-spacing: 1.8px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(34px, 4.5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
+      font-weight: 900;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* HOW IT WORKS */
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      min-height: 265px;
+      position: relative;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 8px 10px 0 #DFE9E1;
+    }
+
+    .step-number {
+      color: #A1B2A5;
+      font: 11px var(--mono);
+    }
+
+    .step-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin: 28px 0 19px;
+      place-items: center;
+      border-radius: 14px;
+      background: #E7F3E9;
+      color: var(--green);
+      font-size: 22px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 9px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .step-card p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .step-decoration {
+      position: absolute;
+      right: -18px;
+      bottom: -34px;
+      color: #F0F5F0;
+      font-size: 115px;
+      font-weight: 900;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* DISCOVERY SECTION */
+
+    .discovery {
+      background: #E9F1EA;
+    }
+
+    .discovery-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .discovery-copy h2 {
+      margin: 0;
+      font-size: clamp(35px, 4.5vw, 55px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      font-weight: 900;
+    }
+
+    .discovery-copy h2 span {
+      color: var(--green);
+    }
+
+    .discovery-copy p {
+      max-width: 410px;
+      margin: 20px 0 26px;
+      color: #66766B;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .profile-board {
+      position: relative;
+      padding: 27px;
+      border: 1px solid #D4E1D6;
+      border-radius: 25px;
+      background: #F8FBF8;
+      box-shadow: 12px 13px 0 #D7E4D9;
+      transform: rotate(1deg);
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .board-label {
+      color: #6C7A70;
+      font: 9px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .board-status {
+      color: var(--green);
+      font: 9px var(--mono);
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 17px;
+      border: 1px solid #E0E9E1;
+      border-radius: 15px;
+      background: white;
+    }
+
+    .profile-avatar {
+      display: grid;
+      flex-shrink: 0;
+      width: 51px;
+      height: 51px;
+      place-items: center;
+      border-radius: 15px;
+      background: #E4F1E7;
+      color: var(--green);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .profile-info span {
+      display: block;
+      margin-top: 4px;
+      color: #819087;
+      font-size: 10px;
+    }
+
+    .profile-badge {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #E6F5EA;
+      color: var(--green);
+      font: 8px var(--mono);
+      white-space: nowrap;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .skill {
+      padding: 7px 10px;
+      border: 1px solid #E0E9E1;
+      border-radius: 7px;
+      color: #58685D;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .board-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      color: #8A978E;
+      font: 8px var(--mono);
+    }
+
+    /* ECOSYSTEM */
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .ecosystem-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      min-height: 220px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+    }
+
+    .ecosystem-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+
+    .ecosystem-card p {
+      max-width: 310px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .ecosystem-symbol {
+      display: grid;
+      flex-shrink: 0;
+      width: 75px;
+      height: 75px;
+      place-items: center;
+      border-radius: 23px;
+      background: #E8F3E9;
+      color: var(--green);
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .ecosystem-tag {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--green);
+      font: 9px var(--mono);
+    }
+
+    /* FINAL CTA */
+
+    .final-cta {
+      padding: 80px 0 105px;
+    }
+
+    .cta-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      min-height: 290px;
+      padding: 55px;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #DDEFE1;
+      border: 1px solid #CDE2D2;
+    }
+
+    .cta-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .cta-copy h2 {
+      margin: 0;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      font-weight: 900;
+    }
+
+    .cta-copy p {
+      margin: 16px 0 25px;
+      color: #5D7263;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .cta-mascot {
+      position: absolute;
+      right: 45px;
+      bottom: -55px;
+      width: 290px;
+      height: 300px;
+      object-fit: contain;
+      opacity: .95;
+      pointer-events: none;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .footer-brand strong {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .footer-copy {
+      color: #87948B;
+      font: 8px var(--mono);
+      letter-spacing: .6px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: #68766D;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 950px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .mascot {
+        height: 350px;
+      }
+
+      .discovery-layout {
+        gap: 30px;
+      }
+
+      .cta-mascot {
+        right: 0;
+        opacity: .45;
+      }
+    }
+
+    @media(max-width: 720px) {
+      .container {
+        width: min(100% - 40px, 560px);
+      }
+
+      .nav {
+        height: 69px;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px 5px;
+      }
+
+      .nav-actions .login-link {
+        display: none;
+      }
+
+      .nav-actions .button {
+        min-height: 40px;
+        padding: 0 13px;
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 62px 0 45px;
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero h1 {
+        margin-top: 23px;
+        font-size: clamp(47px, 10vw, 68px);
+        letter-spacing: -3.5px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-visual {
+        min-height: 370px;
+        margin-top: 12px;
+      }
+
+      .mascot {
+        height: 345px;
+      }
+
+      .note-one {
+        right: 0;
+      }
+
+      .note-two {
+        left: 0;
+      }
+
+      .hero-sticker {
+        left: 0;
+        top: 0;
+      }
+
+      .ticker-inner {
+        gap: 17px;
+        font-size: 8px;
+        flex-wrap: wrap;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card {
+        min-height: 230px;
+      }
+
+      .discovery-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .profile-board {
+        padding: 18px;
+      }
+
+      .ecosystem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem-card {
+        min-height: 190px;
+        padding: 23px;
+      }
+
+      .cta-box {
+        min-height: 350px;
+        align-items: flex-start;
+        padding: 35px 25px;
+      }
+
+      .cta-mascot {
+        width: 210px;
+        height: 210px;
+        right: -25px;
+        bottom: -48px;
+        opacity: .35;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media(max-width: 390px) {
+      .brand-name {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 300px;
+      }
+
+      .mascot {
+        height: 290px;
+      }
+
+      .floating-note {
+        padding: 10px;
+      }
+
+      .profile-card {
+        gap: 9px;
+        padding: 12px;
+      }
+
+      .profile-badge {
+        display: none;
+      }
+
+      .ecosystem-symbol {
+        width: 55px;
+        height: 55px;
+        border-radius: 17px;
+        font-size: 25px;
+      }
+
+      .ecosystem-card h3 {
+        font-size: 18px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="container nav-inner">
+
+      <a href="#" class="brand" aria-label="DevPoler home">
+        <img src="./devpoler-logo.png" alt="DevPoler logo">
+        <span class="brand-name">DEVPOLER</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#how-it-works">How it works</a>
+        <a href="#discovery">Discovery</a>
+        <a href="#ecosystem">Ecosystem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="login-link" href="./register.html">Sign in</a>
+        <a class="button button-primary" href="./register.html">
+          Get started <span>↗</span>
+        </a>
+        <button class="mobile-menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            A NEW DEVELOPER IDENTITY
+          </div>
+
+          <h1>
+            Developers have conquered the
+            <span class="highlight">terminal.</span>
+            Have you?
+          </h1>
+
+          <p class="hero-description">
+            Your portfolio doesn't have to be another webpage.
+            Create a developer identity that lives beyond the browser
+            and lets your work speak in a whole new way.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="./register.html">
+              Create your identity <span>↗</span>
+            </a>
+            <a class="button button-outline" href="#how-it-works">
+              Discover how it works <span>↓</span>
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span>✳</span>
+            BUILT FOR PEOPLE WHO BUILD THINGS.
+          </div>
+        </div>
+
+
+        <div class="hero-visual">
+
+          <div class="visual-backdrop"></div>
+          <div class="visual-ring"></div>
+
+          <div class="hero-sticker">
+            NOT<br>ANOTHER<br>PORTFOLIO
+          </div>
+
+          <img
+            class="mascot"
+            src="./character.png"
+            alt="DevPoler polar bear mascot"
+            fetchpriority="high"
+          >
+
+          <div class="floating-note note-one">
+            <small>DEVELOPER IDENTITY</small>
+            <strong class="green">One of a kind. ✳</strong>
+          </div>
+
+          <div class="floating-note note-two">
+            <small>YOUR WORK MATTERS</small>
+            <strong>Make it discoverable ↗</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- BRAND STRIP -->
+    <div class="ticker">
+      <div class="container ticker-inner">
+        <span>✳</span> BUILD
+        <span>✳</span> SHARE
+        <span>✳</span> GET DISCOVERED
+        <span>✳</span> REPEAT
+      </div>
+    </div>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="section-label">01 / THE EXPERIENCE</div>
+          <h2>A new way to introduce yourself to the world.</h2>
+          <p>
+            DevPoler gives developers a different way to present their
+            identity, projects and skills. Less ordinary. More memorable.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card reveal">
+            <div class="step-number">01 — CREATE</div>
+            <div class="step-icon">✳</div>
+            <h3>Build your identity.</h3>
+            <p>
+              Create your DevPoler account and establish your own
+              developer identity.
+            </p>
+            <div class="step-decoration">01</div>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">02 — PERSONALISE</div>
+            <div class="step-icon">◇</div>
+            <h3>Make it yours.</h3>
+            <p>
+              Put your developer identity, skills and work at the
+              centre of your experience.
+            </p>
+            <div class="step-decoration">02</div>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">03 — DISCOVER</div>
+            <div class="step-icon">↗</div>
+            <h3>Get discovered.</h3>
+            <p>
+              Let people discover your developer identity through
+              a different kind of portfolio.
+            </p>
+            <div class="step-decoration">03</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- DISCOVERY -->
+    <section class="section discovery" id="discovery">
+      <div class="container discovery-layout">
+
+        <div class="discovery-copy reveal">
+          <div class="section-label">02 / DEVELOPER DISCOVERY</div>
+
+          <h2>
+            More than a name.
+            <span>A whole identity.</span>
+          </h2>
+
+          <p>
+            Your skills, your projects, your story.
+            Give people a new way to discover the person behind
+            the code.
+          </p>
+
+          <a class="button button-primary" href="./register.html">
+            Become discoverable <span>↗</span>
+          </a>
+        </div>
+
+
+        <!-- Illustrative profile preview, not a real user record -->
+        <div class="profile-board reveal">
+
+          <div class="board-top">
+            <span class="board-label">DEVELOPER SPOTLIGHT</span>
+            <span class="board-status">● EXAMPLE PROFILE</span>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+              <strong>Your Name</strong>
+              <span>Developer · Builder · Creator</span>
+            </div>
+
+            <div class="profile-badge">DEVELOPER</div>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill">JavaScript</span>
+            <span class="skill">Python</span>
+            <span class="skill">Web Development</span>
+            <span class="skill">Open Source</span>
+          </div>
+
+          <div class="board-bottom">
+            <span>YOUR SKILLS</span>
+            <span>YOUR PROJECTS</span>
+            <span>YOUR STORY</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ECOSYSTEM -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="section-label">03 / THE ECOSYSTEM</div>
+          <h2>Made for developers. Built around the terminal.</h2>
+          <p>
+            DevPoler is designed to bring developer identity and
+            discovery into the tools developers already love.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid">
+
+          <article class="ecosystem-card reveal">
+            <div>
+              <h3>Node.js CLI</h3>
+              <p>
+                Start your DevPoler journey with the Node.js
+                command-line package.
+              </p>
+              <span class="ecosystem-tag">NPM ECOSYSTEM ↗</span>
+            </div>
+            <div class="ecosystem-symbol">JS</div>
+          </article>
+
+          <article class="ecosystem-card reveal">
+            <div>
+              <h3>Developer-first</h3>
+              <p>
+                A platform designed around developer identity,
+                personal work and discovery.
+              </p>
+              <span class="ecosystem-tag">MADE FOR BUILDERS ✳</span>
+            </div>
+            <div class="ecosystem-symbol">⌘</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="container">
+
+        <div class="cta-box reveal">
+
+          <div class="cta-copy">
+            <div class="section-label">YOUR NEXT IDENTITY STARTS HERE</div>
+
+            <h2>
+              Ready to be more than another portfolio?
+            </h2>
+
+            <p>
+              Make your developer identity different.
+              Give the world something new to discover.
+            </p>
+
+            <a class="button button-primary" href="./register.html">
+              Join DevPoler <span>↗</span>
+            </a>
+          </div>
+
+          <img
+            class="cta-mascot"
+            src="./character.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          >
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <a href="#" class="footer-brand">
+        <img src="./devpoler-logo.png" alt="">
+        <strong>DEVPOLER</strong>
+      </a>
+
+      <span class="footer-copy">
+        © <span id="year"></span> DEVPOLER · BUILT FOR THE BUILDERS
+      </span>
+
+      <div class="footer-links">
+        <a href="#how-it-works">About</a>
+        <a href="https://github.com/aflahalungal77-lab/devpoler" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="./register.html">Get started</a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script>
+    "use strict";
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Mobile navigation
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+  </script>
+
+</body>
+</html>
